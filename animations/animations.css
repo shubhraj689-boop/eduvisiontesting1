@@ -1,0 +1,46 @@
+/* CSS overrides for GSAP animations (Non-destructive) */
+
+/* Ensures the hero course name can transition cleanly */
+#heroCourseName {
+  display: inline-block;
+  min-width: 150px;
+}
+
+/* Ensure slide images can support clip-path and overflow without layout shift */
+.slide-image {
+  overflow: hidden;
+  /* GSAP will animate the clip-path property dynamically */
+}
+
+/* Ensure the Apply button doesn't jump layout when translated by Magnetic effect */
+.btn-apply-nav {
+  transform-origin: center;
+  will-change: transform;
+}
+
+/* Fix for fee blocks to ensure GSAP stagger works nicely */
+.fee-blocks {
+  overflow: hidden;
+}
+
+/* --- TEXT VISIBILITY FIXES --- */
+/* Enforce correct text colors to prevent dark-on-dark or light-on-light bugs */
+.hero-banner {
+  color: #ffffff !important;
+}
+.hero-banner h1, .hero-banner p {
+  color: #ffffff !important;
+  -webkit-text-fill-color: initial !important;
+}
+.slide-title, .slide-desc {
+  color: var(--text) !important;
+  -webkit-text-fill-color: initial !important;
+}
+
+/* --- RESTORE SMOOTH SCROLL --- */
+/* Restoring smooth scroll for Windows mouse-wheel users so the page doesn't feel choppy/low refresh rate */
+html, body {
+  scroll-behavior: smooth !important;
+}
+
+
